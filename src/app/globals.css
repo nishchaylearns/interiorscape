@@ -1,0 +1,626 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────
+   INTERIORSCAPE DESIGN SYSTEM — v1.0
+   "Built for the life inside it."
+   ───────────────────────────────────────────────────────── */
+
+/* ── Tailwind v4 theme tokens → become utility classes ──── */
+@theme {
+  /* Palette */
+  --color-navy:        #1E3A5F;
+  --color-navy-deep:   #142843;
+  --color-gold:        #C4973A;
+  --color-gold-light:  #D4AA55;
+  --color-gold-dim:    #8B6820;
+  --color-obsidian:    #0B0B0B;
+  --color-bone:        #EDE7DC;
+  --color-bone-warm:   #F8F5F0;
+  --color-stone:       #C8BFB0;
+  --color-stone-muted: #9C9084;
+  /* Ink — the site's dark ground: warm deep charcoal, a shade above
+     obsidian so obsidian sections (footer, echo) still read as steps. */
+  --color-ink:         #141110;
+  --color-ink-soft:    #1B1714;
+
+  /* Typography */
+  --font-display: var(--font-cormorant), "Cormorant Garamond", "Georgia", serif;
+  --font-body:    var(--font-inter), "Inter", "Helvetica Neue", sans-serif;
+
+  /* Easing */
+  --ease-expo:     cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-expo:  cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-cinematic: cubic-bezier(0.25, 0.1, 0.05, 1);
+
+  /* Duration */
+  --duration-instant: 150ms;
+  --duration-fast:    300ms;
+  --duration-base:    600ms;
+  --duration-slow:    900ms;
+  --duration-cinema:  1800ms;
+
+  /* Spacing scale extensions */
+  --spacing-18: 4.5rem;
+  --spacing-22: 5.5rem;
+  --spacing-26: 6.5rem;
+  --spacing-30: 7.5rem;
+  --spacing-34: 8.5rem;
+
+  /* Screen sizes */
+  --breakpoint-xs: 375px;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1440px;
+  --breakpoint-3xl: 1920px;
+}
+
+/* ── Root CSS custom properties (runtime values) ────────── */
+:root {
+  --bg:       #141110;
+  --fg:       #EDE7DC;
+  --navy:     #1E3A5F;
+  --gold:     #C4973A;
+  --bone:     #EDE7DC;
+  --stone:    #C8BFB0;
+
+  /* Nav height — used by page sections for offset */
+  --nav-h:    72px;
+
+  /* Container */
+  --container-px:  clamp(1.25rem, 5vw, 5rem);
+  --container-max: 1400px;
+}
+
+/* ── Base & body ────────────────────────────────────────────
+   NOTE: no universal margin/padding reset here. Tailwind's
+   preflight (layered) already does it; an unlayered `* { ... }`
+   reset would override every padding/margin utility on the
+   site (unlayered CSS beats @layer utilities in the cascade). */
+
+html {
+  font-size: 16px;
+  scroll-behavior: auto; /* Lenis controls this */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Lock body scroll during preloader */
+body.preloading {
+  overflow: hidden;
+}
+
+/* ── Selection ──────────────────────────────────────────── */
+::selection {
+  background-color: #1E3A5F;
+  color: #EDE7DC;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #141110; }
+::-webkit-scrollbar-thumb { background: #C4973A; border-radius: 2px; }
+
+/* ── Typography scale ───────────────────────────────────── */
+/* Tuned down for a quieter, more editorial register. */
+/* Display — Cormorant Garamond */
+.type-display-1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 6vw, 6rem);
+  font-weight: 300;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+}
+.type-display-2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.4vw, 4.25rem);
+  font-weight: 300;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+.type-display-3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+/* Heading — Inter */
+.type-h1 {
+  font-family: var(--font-body);
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+}
+.type-h2 {
+  font-family: var(--font-body);
+  font-size: clamp(1.125rem, 1.9vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+/* Body */
+.type-body-lg {
+  font-size: clamp(1rem, 1.1vw, 1.125rem);
+  line-height: 1.7;
+  letter-spacing: 0;
+}
+.type-body {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+.type-body-sm {
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+/* Label/eyebrow */
+.type-label {
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* ── Layout utilities ───────────────────────────────────── */
+.container-site {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-px);
+}
+
+/* Section rhythm — the vertical breath between chapters.
+   Every `.section` gets generous, fluid padding so headings
+   never sit against the nav or against each other. */
+.section {
+  padding-block: clamp(5rem, 10vh, 8.75rem);
+}
+
+/* ── Gold rule ──────────────────────────────────────────── */
+.gold-rule {
+  width: 2.5rem;
+  height: 1px;
+  background-color: var(--gold);
+  display: block;
+}
+
+/* ── Animated underline link ────────────────────────────── */
+.link-underline {
+  position: relative;
+  display: inline-block;
+}
+.link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 0%;
+  height: 1px;
+  background-color: currentColor;
+  transition: width var(--duration-base) var(--ease-expo);
+}
+.link-underline:hover::after,
+.link-underline:focus-visible::after {
+  width: 100%;
+}
+
+/* ── Luxe button detail ─────────────────────────────────────
+   A hairline of gold that draws itself along the bottom edge
+   on hover, plus a quiet corner tick. Shared by every CTA so
+   the whole site speaks with one accent. */
+.btn-lux {
+  position: relative;
+  overflow: hidden;
+}
+.btn-lux::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent 0%, var(--gold) 35%, var(--gold) 65%, transparent 100%);
+  transform: translateX(-101%);
+  transition: transform 640ms var(--ease-expo);
+}
+.btn-lux:hover::after,
+.btn-lux:focus-visible::after {
+  transform: translateX(0);
+}
+.btn-lux .btn-arrow {
+  display: inline-block;
+  transition: transform 420ms var(--ease-expo);
+}
+.btn-lux:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+/* ── Image reveal mask ──────────────────────────────────── */
+.img-reveal {
+  overflow: hidden;
+}
+.img-reveal img {
+  transform-origin: center;
+}
+
+/* ── Cinematic image clip-path reveal ──────────────────────
+   Starts as a thin vertical band, opens to full frame.
+   IO adds `.is-revealed` when in view. CSS animation fallback
+   auto-reveals after 1.6s so images NEVER stay hidden.
+   ─────────────────────────────────────────────────────────── */
+.image-reveal {
+  position: relative;
+  overflow: hidden;
+  clip-path: inset(0 50% 0 50%);
+  animation: imageRevealFallback 1500ms cubic-bezier(0.77, 0, 0.175, 1) 1600ms forwards;
+  will-change: clip-path;
+}
+.image-reveal.is-revealed {
+  animation: none;
+  clip-path: inset(0 0% 0 0%);
+  transition: clip-path 1500ms cubic-bezier(0.77, 0, 0.175, 1);
+}
+@keyframes imageRevealFallback {
+  from { clip-path: inset(0 50% 0 50%); }
+  to   { clip-path: inset(0 0% 0 0%); }
+}
+
+/* ── Contact funnel: one-question-per-screen step entrance ── */
+@keyframes funnelStepIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.funnel-step {
+  animation: funnelStepIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .funnel-step { animation: none; }
+}
+
+.image-reveal > img,
+.image-reveal > video,
+.image-reveal > picture > img {
+  transform: scale(1.12);
+  transition: transform 1800ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+.image-reveal.is-revealed > img,
+.image-reveal.is-revealed > video,
+.image-reveal.is-revealed > picture > img {
+  transform: scale(1);
+}
+
+/* Group hover scale — for tile cards */
+.group:hover .image-reveal > img,
+.group:hover .image-reveal > picture > img {
+  transform: scale(1.04);
+}
+
+/* ── Door preloader ────────────────────────────────────── */
+.door-root {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #050505;
+  pointer-events: auto;
+  display: block;
+  will-change: opacity;
+}
+
+.door-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 51%;
+  background: #050505;
+  will-change: transform;
+}
+
+.door-panel--left  { left: 0; }
+.door-panel--right { right: 0; }
+
+body.preloading { overflow: hidden; }
+
+/* Custom cursor */
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  background: #C4973A;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+  transition: width 320ms cubic-bezier(0.16,1,0.3,1),
+              height 320ms cubic-bezier(0.16,1,0.3,1),
+              background 320ms,
+              border-color 320ms;
+  will-change: transform;
+}
+.cursor-dot.is-hover {
+  width: 56px;
+  height: 56px;
+  background: transparent;
+  border: 1px solid #C4973A;
+}
+
+/* Hide native cursor only on desktop when our cursor is mounted */
+@media (hover: hover) and (pointer: fine) {
+  html.has-cursor { cursor: none; }
+  html.has-cursor a,
+  html.has-cursor button { cursor: none; }
+}
+
+/* ── Reduced motion ─────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Focus visible ──────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ─────────────────────────────────────────────────────────
+   HERO — the door-handle scene
+   A real bronze lever on dark timber, lit from the right.
+   The photograph carries the scene; scrims keep the type
+   legible; a soft gold halo breathes behind the handle and
+   travels with the scroll, like light moving across the door.
+   ───────────────────────────────────────────────────────── */
+.hero-scene {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  background: #070605;
+}
+
+/* The photograph */
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.hero-photo img {
+  object-fit: cover;
+  /* Keep the lever in the left third on every crop */
+  object-position: 32% 52%;
+}
+
+/* Cinematic scrims — top for the nav, bottom for the tagline,
+   a breath of dark at the left so the headline reads. */
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(5,4,3,0.72) 0%, rgba(5,4,3,0.25) 22%, rgba(5,4,3,0) 42%),
+    linear-gradient(0deg, rgba(5,4,3,0.78) 0%, rgba(5,4,3,0.30) 26%, rgba(5,4,3,0) 48%),
+    radial-gradient(140% 100% at 0% 50%, rgba(5,4,3,0.42) 0%, rgba(5,4,3,0) 55%);
+}
+/* A whisper of extra warmth from the right, over the photo */
+.hero-light {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(55% 110% at 100% 45%, rgba(216,178,106,0.16) 0%, rgba(216,178,106,0.04) 35%, rgba(0,0,0,0) 65%);
+  mix-blend-mode: screen;
+}
+
+/* The travelling halo — soft gold breath behind the lever.
+   Positioned over the rosette; GSAP walks it along the handle
+   and off the bottom of the frame as you scroll. */
+.hero-halo {
+  position: absolute;
+  left: 29%;
+  top: 51%;
+  width: clamp(150px, 22vw, 300px);
+  height: clamp(150px, 22vw, 300px);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 3;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  background: radial-gradient(circle, rgba(222,184,112,0.30) 0%, rgba(222,184,112,0.10) 40%, rgba(222,184,112,0) 68%);
+}
+
+/* Content boxes above the scene */
+.hero-box {
+  position: relative;
+  z-index: 6;
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-halo { top: 51% !important; left: 29% !important; opacity: 1 !important; }
+}
+
+/* Hero CTA buttons — gold line draws around the box on hover */
+.hero-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 13.5rem;
+  height: 3.4rem;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bone);
+  background: transparent;
+  border: 1px solid rgba(237, 231, 220, 0.4);
+  backdrop-filter: blur(4px);
+  transition: color 500ms var(--ease-expo),
+    border-color 500ms var(--ease-expo),
+    transform 500ms var(--ease-expo);
+}
+.hero-cta:hover {
+  color: var(--gold);
+  border-color: transparent;
+  transform: translateY(-2px);
+}
+.hero-cta__label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.hero-cta .btn-arrow {
+  color: var(--gold);
+  font-size: 0.85rem;
+  transition: transform 420ms var(--ease-expo);
+}
+.hero-cta:hover .btn-arrow {
+  transform: translateX(4px);
+}
+/* The travelling outline */
+.hero-cta__line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.hero-cta__line rect {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset 0.85s var(--ease-expo);
+}
+.hero-cta:hover .hero-cta__line rect {
+  stroke-dashoffset: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-cta__line rect {
+    transition: none;
+  }
+}
+
+/* Scroll cue — hidden on short/mobile viewports */
+.hero-cue { display: none; }
+@media (min-width: 768px) and (min-height: 640px) {
+  .hero-cue { display: flex; }
+}
+@keyframes mouseDot {
+  0%   { transform: translateY(0);    opacity: 1; }
+  70%  { transform: translateY(11px); opacity: 0; }
+  100% { transform: translateY(0);    opacity: 0; }
+}
+
+/* ── Page transitions — directional slide between rooms ────
+   Nav clicks tag <html data-page-slide="forward|back"> and drive
+   document.startViewTransition manually (see Nav.tsx). The old
+   page drifts out one way while the new one glides in from the
+   other, like moving through connected rooms. */
+html[data-page-slide="forward"]::view-transition-old(root) {
+  animation:
+    280ms cubic-bezier(0.7, 0, 0.84, 0) both vt-fade-out,
+    520ms cubic-bezier(0.16, 1, 0.3, 1) both vt-slide-to-left;
+}
+html[data-page-slide="forward"]::view-transition-new(root) {
+  animation:
+    340ms ease-out 120ms both vt-fade-in,
+    520ms cubic-bezier(0.16, 1, 0.3, 1) both vt-slide-from-right;
+}
+html[data-page-slide="back"]::view-transition-old(root) {
+  animation:
+    280ms cubic-bezier(0.7, 0, 0.84, 0) both vt-fade-out,
+    520ms cubic-bezier(0.16, 1, 0.3, 1) both vt-slide-to-right;
+}
+html[data-page-slide="back"]::view-transition-new(root) {
+  animation:
+    340ms ease-out 120ms both vt-fade-in,
+    520ms cubic-bezier(0.16, 1, 0.3, 1) both vt-slide-from-left;
+}
+
+@keyframes vt-fade-out {
+  to { opacity: 0; }
+}
+@keyframes vt-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes vt-slide-to-left {
+  to { translate: -9vw 0; }
+}
+@keyframes vt-slide-to-right {
+  to { translate: 9vw 0; }
+}
+@keyframes vt-slide-from-right {
+  from { translate: 9vw 0; }
+  to   { translate: 0 0; }
+}
+@keyframes vt-slide-from-left {
+  from { translate: -9vw 0; }
+  to   { translate: 0 0; }
+}
+
+/* The nav bar and floating contact stay anchored — the content
+   moves, not the viewport. */
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+::view-transition-group(floating-contact) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(floating-contact) {
+  display: none;
+}
+::view-transition-new(floating-contact) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
